@@ -78,6 +78,8 @@ td input.au{color:inherit;cursor:default}
 <aside class="side"><div class="brand"><div>Kasyif <span>&amp;</span> Cita<small>WEDDING PLANNER</small></div></div><nav class="nav" id="nav"></nav></aside>
 <main class="main"><h1 id="t"></h1><div class="desc" id="d"></div><div id="c">Memuat…</div></main></div><div id="msg"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/konva@9.3.6/konva.min.js"></script>
+<script src="layout.js"></script>
 <script>
 const safeFetch=(u,o={})=>{o=Object.assign({},o);if(o.headers&&typeof o.headers.entries==='function'&&!Array.isArray(o.headers))o.headers=Object.fromEntries(o.headers.entries());return fetch(String(u&&u.url?u.url:u),o)};
 const sb=supabase.createClient('https://oausdbwevmmazlagomkx.supabase.co','sb_publishable_YFy4TdW56ipZXlqRgoIU2A_6aXiwFp2',{global:{fetch:safeFetch}});
@@ -137,8 +139,9 @@ async function load(){
 }
 function render(){
  const nav=document.getElementById('nav');
- nav.innerHTML=[['dashboard','Dashboard'],...Object.keys(S).map(k=>[k,S[k].n]),['import','Import data']].map(([k,n])=>`<button class="${k===page?'on':''}" onclick="page='${k}';render()">${n}</button>`).join('');
+ nav.innerHTML=[['dashboard','Dashboard'],...Object.keys(S).map(k=>[k,S[k].n]),['layout','Layout Venue'],['import','Import data']].map(([k,n])=>`<button class="${k===page?'on':''}" onclick="page='${k}';render()">${n}</button>`).join('');
  const T=document.getElementById('t'),D=document.getElementById('d'),C=document.getElementById('c');T.className='';
+ if(page==='layout'){try{layoutPage(T,D,C)}catch(e){T.textContent='Layout Venue';D.textContent='';C.innerHTML='<div class="card">Fitur ini belum bisa dimuat: '+esc(e.message)+'<br>Pastikan file layout.js sudah di-upload ke GitHub.</div>'}return}
  if(page==='dashboard'){dash(T,D,C);return}
  if(false){T.textContent='Dashboard';D.textContent='Ringkasan persiapan.';
   const b=R.budget||[],tk=R.tasks||[];const tot=b.reduce((a,r)=>a+num(r.cells[5]),0),pd=b.reduce((a,r)=>a+num(r.cells[6]),0);
