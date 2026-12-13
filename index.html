@@ -11,6 +11,7 @@
    3. Warna cukup ditulis hex, contoh #B9827D. Variasi transparan dihitung otomatis.
    4. Nama --ink, --muted, --serif dipakai oleh layout.js. Jangan dihapus.
    ===================================================================== */
+
 /* ===== MULAI PENGATURAN TEMA ===== */
 :root{
   /* WARNA UTAMA */
@@ -19,55 +20,94 @@
   --teks-tombol:#FFFFFF;      /* tulisan di atas warna utama (tombol dan menu aktif) */
 
   /* TULISAN */
-  --teks-panel:#FFFFFF;       /* tulisan di dalam kotak kaca (sidebar, kartu, tabel) */
-  --teks-redup:#2B2B2B;       /* tulisan pendukung (judul kolom, keterangan kecil) */
+  --teks-panel:#000000;       /* SEMUA tulisan di dalam kotak kaca, kotak isian, dan tabel. Tulisan pendukung otomatis sedikit lebih lembut */
   --teks-latar:#FFFFFF;       /* tulisan yang langsung di atas gambar latar (judul halaman, sapaan) */
 
   /* KACA (sidebar, kartu, tabel) */
   --warna-kaca:#FFFAF7;       /* warna dasar kaca */
-  --pekat-panel:10%;          /* sidebar dan kartu: 10% = sangat bening ... 100% = pekat. Minimal 10% */
-  --pekat-tabel:72%;          /* kotak tabel: sebaiknya lebih pekat supaya mudah dibaca. Minimal 10% */
-  --blur:10px;                /* keburaman latar di balik kaca: makin besar makin berembun */
+  --pekat-panel:50%;          /* sidebar, kartu, dan tabel: 10% = sangat bening ... 100% = pekat. Minimal 10% */
+  --tambah-pekat-tabel:22%;   /* tabel dibuat sebesar ini LEBIH pekat dari kartu supaya mudah dibaca. 0% = sama dengan kartu */
+  --blur:50px;                /* keburaman latar di balik kaca: makin besar makin berembun */
   --warna-garis:#E7D8D2;      /* garis tipis dan pembatas */
   --kilau:#FFFFFF;            /* tepi bercahaya dan kilau di dalam kaca */
   --warna-bayangan:#64413D;   /* bayangan di bawah kotak */
   --sudut:24px;               /* kebulatan sudut kotak besar */
+
+  /* KOTAK ISIAN (dropdown, kotak cari, tombol biasa, jam hitung mundur, catatan, batang progres) */
+  --warna-isian:#FFFAF7;      /* warna dasar kotak isian. Untuk tema gelap pilih warna gelap */
+  --pekat-isian:60%;          /* kepekatan kotak isian: 25% = bening ... 100% = pekat. Minimal 25% */
+
+  /* POP-UP (jendela kecil di Layout Venue) DAN PESAN "Tersimpan" */
+  --warna-modal:#FFFAF7;      /* latar jendela pop-up */
+  --teks-modal:#000000;       /* tulisan di dalam pop-up */
+  --warna-pesan:#000000;      /* latar pesan kecil di pojok kanan bawah */
+  --teks-pesan:#FFFFFF;       /* tulisan pesan itu */
+  --warna-sukses:#2B8A3E;     /* tulisan "Tersimpan" di Layout Venue */
+  --warna-peringatan:#D9480F; /* tulisan "Belum disimpan" di Layout Venue */
+
   /* LATAR HALAMAN */
   --gambar-latar:url('bg.jpg'); /* nama file gambar latar (ditaruh di folder yang sama dengan index.html) */
   --warna-latar:#F3EEE5;      /* warna di belakang gambar (tampil kalau gambar belum termuat) */
+
   /* FONT */
   --font:'Inter',system-ui,sans-serif;
+
   /* WARNA KARTU AKSEN (kartu statistik tamu dan tombol Quick Access) */
   --aksen-1:#F0C8C3;
   --aksen-2:#EED7BE;
   --aksen-3:#D6C8E1;
   --aksen-4:#FFFFFF;
   --warna-lingkaran:#B98A85;  /* lingkaran centang di Upcoming Tasks */
+
   /* WARNA GRAFIK DONAT */
   --donat-budget-1:#8fa98a; --donat-budget-2:#e8a6a6; --donat-budget-3:#9fcbe0;
   --donat-budget-4:#f0d29a; --donat-budget-5:#c4b3e6; --donat-budget-6:#f2b5c8;
-  --donat-tamu-1:#6f9f74;   --donat-tamu-2:#d98a8a;   --donat-tamu-3:#7aa7cf;   --donat-tamu-4:#d9b265;
+  --donat-tamu-1:#6f9f74;   --donat-tamu-2:#d98a8a;   --donat-tamu-3:#7aa7cf;
+  --donat-tengah:#FAF0EC;     /* lingkaran di tengah donat (tempat angka total). Untuk tema gelap pilih warna gelap */
   --donat-kosong:#b9bfb9;     /* potongan "Belum diisi" */
   --donat-kosong-bg:#dfe6dc;  /* cincin donat saat belum ada tamu */
+
+  /* KANVAS DENAH (Layout Venue). Tulis dengan hex biasa */
+  --denah-venue:#FFFDF8;           /* lantai venue */
+  --denah-venue-garis:#7E9A82;     /* garis tepi venue */
+  --denah-grid-1:#E6ECE3;          /* garis grid tipis */
+  --denah-grid-2:#D3DDD0;          /* garis grid tebal */
+  --denah-garis-tengah:#0A84FF;    /* garis tengah venue */
+  --denah-garis-tengah-aktif:#FF3B30; /* garis tengah saat objek menempel */
+  --denah-pegangan:#6F9170;        /* kotak dan pegangan ubah ukuran objek */
+  --denah-objek-garis:#5F7A63;     /* garis tepi objek */
+  --denah-objek-luar:#DD3333;      /* garis tepi objek yang keluar dari venue */
+  --denah-label:#16202A;           /* tulisan nama objek */
+  --denah-label-halo:#FFFFFF;      /* bayangan tipis di belakang tulisan nama objek */
+  --denah-ruler-latar:#FFFFFF99;   /* latar penggaris. Dua angka terakhir = transparan */
+  --denah-ruler-garis:#6B7A6E;     /* garis penggaris */
+  --denah-ruler-teks:#35443A;      /* angka penggaris */
 }
 /* ===== SELESAI PENGATURAN TEMA ===== */
+
 /* ===== VARIASI OTOMATIS (dihitung dari pengaturan di atas, tidak perlu diubah) ===== */
 :root{
-  --ink:var(--teks-panel); --muted:var(--teks-redup); --serif:var(--font);
+  --ink:var(--teks-panel); --serif:var(--font);
+  --muted:color-mix(in srgb,var(--teks-panel) 80%,transparent);
   --soft:color-mix(in srgb,var(--warna-utama) 12%,transparent);
   --gradasi-utama:linear-gradient(90deg,var(--warna-utama),var(--warna-kedua));
-  --kaca:linear-gradient(145deg,color-mix(in srgb,var(--warna-kaca) calc(var(--pekat-panel) + 16%),transparent),color-mix(in srgb,var(--warna-kaca) calc(var(--pekat-panel) - 8%),transparent));
-  --kaca-tabel:linear-gradient(145deg,color-mix(in srgb,var(--warna-kaca) calc(var(--pekat-tabel) + 10%),transparent),color-mix(in srgb,var(--warna-kaca) var(--pekat-tabel),transparent));
+  --pekat-tabel:min(100%,calc(var(--pekat-panel) + var(--tambah-pekat-tabel)));
+  --kaca:linear-gradient(145deg,color-mix(in srgb,var(--warna-kaca) min(100%,calc(var(--pekat-panel) + 16%)),transparent),color-mix(in srgb,var(--warna-kaca) max(0%,calc(var(--pekat-panel) - 8%)),transparent));
+  --kaca-tabel:linear-gradient(145deg,color-mix(in srgb,var(--warna-kaca) min(100%,calc(var(--pekat-tabel) + 10%)),transparent),color-mix(in srgb,var(--warna-kaca) var(--pekat-tabel),transparent));
+  --kaca-ujung:color-mix(in srgb,var(--warna-kaca) max(0%,calc(var(--pekat-panel) - 5%)),transparent);
+  --kaca-aktif:color-mix(in srgb,var(--warna-kaca) min(100%,calc(var(--pekat-panel) + 10%)),transparent);
   --filter-kaca:blur(var(--blur)) saturate(190%) brightness(1.06);
-  --garis-60:color-mix(in srgb,var(--warna-garis) 60%,transparent);
+  --isian-35:color-mix(in srgb,var(--warna-isian) max(0%,calc(var(--pekat-isian) - 25%)),transparent);
+  --isian-55:color-mix(in srgb,var(--warna-isian) max(0%,calc(var(--pekat-isian) - 5%)),transparent);
+  --isian-60:color-mix(in srgb,var(--warna-isian) var(--pekat-isian),transparent);
+  --isian-70:color-mix(in srgb,var(--warna-isian) min(100%,calc(var(--pekat-isian) + 10%)),transparent);
+  --isian-100:color-mix(in srgb,var(--warna-isian) min(100%,calc(var(--pekat-isian) + 40%)),transparent);
   --bayangan-14:color-mix(in srgb,var(--warna-bayangan) 14%,transparent);
   --bayangan-15:color-mix(in srgb,var(--warna-bayangan) 15%,transparent);
   --bayangan-16:color-mix(in srgb,var(--warna-bayangan) 16%,transparent);
+  --lapisan:color-mix(in srgb,var(--warna-bayangan) 55%,transparent);
   --k20:color-mix(in srgb,var(--kilau) 20%,transparent);
-  --k35:color-mix(in srgb,var(--kilau) 35%,transparent);
   --k40:color-mix(in srgb,var(--kilau) 40%,transparent);
-  --k45:color-mix(in srgb,var(--kilau) 45%,transparent);
-  --k55:color-mix(in srgb,var(--kilau) 55%,transparent);
   --k60:color-mix(in srgb,var(--kilau) 60%,transparent);
   --k65:color-mix(in srgb,var(--kilau) 65%,transparent);
   --k70:color-mix(in srgb,var(--kilau) 70%,transparent);
@@ -76,6 +116,7 @@
   --k90:color-mix(in srgb,var(--kilau) 90%,transparent);
   --k95:color-mix(in srgb,var(--kilau) 95%,transparent);
 }
+
 /* ===== KERANGKA HALAMAN ===== */
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--warna-latar);color:var(--teks-panel);font:14px/1.4 var(--font)}
@@ -86,7 +127,8 @@ h1{font:700 30px var(--font);margin:0 0 4px;color:var(--teks-latar)}
 .desc{color:var(--teks-latar);margin-bottom:16px}
 #t:empty,#d:empty{display:none}
 .muted{color:var(--muted)}
-#msg{position:fixed;bottom:14px;right:14px;background:var(--teks-panel);color:var(--teks-latar);padding:9px 14px;border-radius:9px;opacity:0;transition:.25s}
+#msg{position:fixed;bottom:14px;right:14px;background:var(--warna-pesan);color:var(--teks-pesan);padding:9px 14px;border-radius:9px;opacity:0;transition:.25s}
+
 /* ===== KACA: sidebar, kartu, kotak jam, tabel ===== */
 .side,.card,.cdbox,.wrap{border-radius:var(--sudut);-webkit-backdrop-filter:var(--filter-kaca);backdrop-filter:var(--filter-kaca)}
 .side,.card,.cdbox{background:var(--kaca);border:1px solid var(--k60);box-shadow:inset 0 1px 0 var(--k95),inset 1px 0 0 var(--k40),inset 0 -1px 0 var(--k20),0 18px 40px var(--bayangan-16)}
@@ -94,6 +136,7 @@ h1{font:700 30px var(--font);margin:0 0 4px;color:var(--teks-latar)}
 .card{padding:16px}
 .card h3{font:600 22px var(--font);margin:0 0 12px;color:var(--teks-panel)}
 .card b{display:block;font:700 24px var(--font);margin-top:6px}
+
 /* ===== SIDEBAR DAN MENU ===== */
 .side{position:sticky;top:16px;height:calc(100vh - 32px);align-self:start;padding:20px 12px}
 .brand{display:flex;align-items:center;gap:8px;font:700 25px var(--font);margin:0 6px 22px;color:var(--teks-panel)}
@@ -101,15 +144,18 @@ h1{font:700 30px var(--font);margin:0 0 4px;color:var(--teks-latar)}
 .brand span,.big span{color:var(--warna-kedua)}
 .nav{display:grid;gap:4px}
 .nav button{border:0;background:none;text-align:left;padding:12px;border-radius:16px;cursor:pointer;color:var(--teks-panel);font-size:14px;font-weight:500}
-.nav button:hover{background:var(--garis-60)}
+.nav button:hover{background:var(--isian-60)}
 .nav button.on{background:var(--gradasi-utama);color:var(--teks-tombol);font-weight:600;box-shadow:0 4px 6px -1px var(--bayangan-15)}
+
 /* ===== TOMBOL, KOTAK CARI, ISIAN ===== */
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.btn,.search{border:1px solid var(--warna-garis);background:color-mix(in srgb,var(--warna-kaca) 70%,transparent);border-radius:16px;padding:9px 12px;font:inherit;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn,.search{border:1px solid var(--warna-garis);background:var(--isian-70);color:var(--teks-panel);border-radius:16px;padding:9px 12px;font:inherit;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .btn{cursor:pointer}
 .btn.p{background:var(--gradasi-utama);color:var(--teks-tombol);border:0;box-shadow:0 8px 14px -4px color-mix(in srgb,var(--warna-utama) 40%,transparent);font-weight:600}
-textarea{width:100%;height:140px;border:1px solid var(--warna-garis);border-radius:10px;padding:10px;font:12px monospace}
+textarea{width:100%;height:140px;border:1px solid var(--warna-garis);background:var(--isian-55);color:var(--teks-panel);border-radius:10px;padding:10px;font:12px monospace}
 input[type=checkbox]{accent-color:var(--warna-utama)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+
 /* ===== TABEL ===== */
 table{border-collapse:collapse;width:100%;table-layout:fixed}
 th,td{border-bottom:1px solid var(--k75);text-align:left}
@@ -122,13 +168,13 @@ td.act{white-space:nowrap}
 td input[type=text]{width:100%;min-width:0;border:1px solid transparent;background:transparent;padding:7px;border-radius:6px;font:inherit;color:inherit}
 td textarea{display:block;width:100%;border:1px solid transparent;background:transparent;padding:7px;border-radius:6px;font:inherit;color:inherit;resize:none;overflow:hidden;line-height:1.35}
 td input[type=text]:hover,td textarea:hover{border-color:var(--warna-garis)}
-td input[type=text]:focus,td textarea:focus{outline:0;border-color:var(--warna-utama);background:var(--warna-kaca)}
+td input[type=text]:focus,td textarea:focus{outline:0;border-color:var(--warna-utama);background:var(--isian-100)}
 td input.num{text-align:right;font-size:12.5px}
 td input.sm,td textarea.sm{font-size:12px}
 td input.ro{color:var(--muted);cursor:default}
 td input.au{color:inherit;cursor:default}
 td input[type=checkbox]{width:14px;height:14px;margin-left:6px}
-td select.sel{width:100%;min-width:0;border:1px solid var(--k70);background:var(--k55);border-radius:12px;padding:5px 3px;font:inherit;font-size:12px;color:inherit}
+td select.sel{width:100%;min-width:0;border:1px solid var(--k70);background:var(--isian-55);border-radius:12px;padding:5px 3px;font:inherit;font-size:12px;color:inherit}
 .x{border:0;background:none;color:var(--warna-utama);cursor:pointer;font-size:16px}
 .dh{cursor:grab;color:var(--warna-kedua);font-size:20px;padding:4px 6px;user-select:none;touch-action:none}
 .dh[data-off]{opacity:.3;cursor:not-allowed}
@@ -136,13 +182,14 @@ tr.dragging{opacity:.4}
 tr.dragging td{background:var(--soft)}
 tr.dov-t td{box-shadow:inset 0 2px 0 var(--warna-utama)}
 tr.dov-b td{box-shadow:inset 0 -2px 0 var(--warna-utama)}
+
 /* ===== DASHBOARD ===== */
 .topbar{display:flex;justify-content:flex-end;margin-bottom:6px}
 .cdbox{display:flex;align-items:center;gap:10px;padding:10px 14px}
 .cdbox small{display:block;font-size:10px;color:var(--muted)}
 .wd{border:0;background:transparent;font:600 14px var(--font);width:130px;color:var(--teks-panel)}
 .wd:focus{outline:0;border-bottom:1px solid var(--warna-utama)}
-.cd{text-align:center;background:var(--k35);border:1px solid var(--k70);border-radius:14px;padding:4px 9px;min-width:46px}
+.cd{text-align:center;background:var(--isian-35);border:1px solid var(--k70);border-radius:14px;padding:4px 9px;min-width:46px}
 .cd span{font:600 20px var(--font);display:block}
 .cd i{font:normal 9px var(--font);color:var(--muted)}
 .hero{display:grid;grid-template-columns:1fr minmax(240px,340px);gap:16px;align-items:center;margin:8px 0 18px}
@@ -155,7 +202,7 @@ tr.dov-b td{box-shadow:inset 0 -2px 0 var(--warna-utama)}
 .stats .card{cursor:pointer}
 .stats small{color:var(--muted);font-size:12px}
 .stats b{font-size:clamp(20px,2vw,28px);margin:6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pbar{height:7px;border-radius:9px;background:var(--k70);margin:8px 0}
+.pbar{height:7px;border-radius:9px;background:var(--isian-70);margin:8px 0}
 .pbar i{display:block;height:100%;border-radius:9px;background:var(--gradasi-utama)}
 .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
 .task{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--k80)}
@@ -165,7 +212,7 @@ tr.dov-b td{box-shadow:inset 0 -2px 0 var(--warna-utama)}
 .circ:hover{background:var(--soft)}
 .dn{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center}
-.donut div{width:98px;height:98px;border-radius:50%;background:color-mix(in srgb,var(--warna-kaca) 75%,transparent);display:grid;place-content:center;text-align:center;font:600 13px var(--font)}
+.donut div{width:98px;height:98px;border-radius:50%;background:var(--donat-tengah);display:grid;place-content:center;text-align:center;font:600 13px var(--font)}
 .donut small{font-size:10px;color:var(--muted);font-weight:400}
 .leg{flex:1;min-width:190px}
 .leg div{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}
@@ -179,19 +226,21 @@ tr.dov-b td{box-shadow:inset 0 -2px 0 var(--warna-utama)}
 .q2{background:color-mix(in srgb,var(--aksen-2) 70%,transparent)}
 .q3{background:color-mix(in srgb,var(--aksen-3) 70%,transparent)}
 .q4{background:color-mix(in srgb,var(--aksen-4) 55%,transparent)}
-.note{height:96px;font:14px var(--font);background:var(--k55);border:1px solid var(--k70);border-radius:12px}
+.note{height:96px;font:14px var(--font);background:var(--isian-55);border:1px solid var(--k70);border-radius:12px}
+
 /* ===== STATISTIK TAMU ===== */
 .gst{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
 .gst h3{font-size:20px;margin-bottom:8px}
-.gst .g1{background:linear-gradient(145deg,color-mix(in srgb,var(--aksen-1) 72%,transparent),var(--k45))}
-.gst .g2{background:linear-gradient(145deg,color-mix(in srgb,var(--aksen-2) 72%,transparent),var(--k45))}
-.gst .g3{background:linear-gradient(145deg,color-mix(in srgb,var(--aksen-3) 72%,transparent),var(--k45))}
+.gst .g1{background:linear-gradient(145deg,color-mix(in srgb,var(--aksen-1) 72%,transparent),var(--kaca-ujung))}
+.gst .g2{background:linear-gradient(145deg,color-mix(in srgb,var(--aksen-2) 72%,transparent),var(--kaca-ujung))}
+.gst .g3{background:linear-gradient(145deg,color-mix(in srgb,var(--aksen-3) 72%,transparent),var(--kaca-ujung))}
 .gst .dn{flex-wrap:nowrap;gap:12px}
 .donut.sm{width:104px;height:104px;flex:none}
 .donut.sm div{width:68px;height:68px;font-size:16px}
 .gst .leg{min-width:0}
 .gst .leg div{font-size:12px;cursor:pointer;padding:4px 6px;border-radius:8px}
-.gst .leg div.on{background:var(--k60);font-weight:600}
+.gst .leg div.on{background:var(--kaca-aktif);font-weight:600}
+
 /* ===== LAYAR KECIL ===== */
 @media(max-width:1000px){.gst{grid-template-columns:1fr}}
 @media(max-width:900px){.stats,.qa{grid-template-columns:1fr 1fr}.dgrid,.hero{grid-template-columns:1fr}}
@@ -312,7 +361,7 @@ async function moveRow(id,tid,after){
  toast(res.some(x=>x.error)?'Gagal menyimpan urutan':'Urutan tersimpan ✓')}
 const GF={};
 const GC={0:['Kategori',['Tamu Cita','Tamu Kasyif'],'g1'],3:['Prioritas',['VIP (Keluarga)','VIP (Non Keluarga)','Biasa'],'g2'],4:['Undangan',['Digital','Fisik','Lisan/Chat'],'g3']};
-const GCL=[1,2,3,4].map(n=>'var(--donat-tamu-'+n+')');
+const GCL=[1,2,3].map(n=>'var(--donat-tamu-'+n+')');
 function gfil(i,v){if(i===undefined||(GF.i===i&&GF.v===v)){delete GF.i;delete GF.v}else{GF.i=i;GF.v=v}render()}
 function gstats(){
  const g=(R.guests||[]).filter(r=>r.cells[1]),tot=g.length;
